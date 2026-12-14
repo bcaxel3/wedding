@@ -3,13 +3,13 @@
    ===================================================================== */
 const CONFIG = {
   // Paste your Apps Script web-app URL here (ends in /exec). Leave '' to preview with sample items.
-  scriptUrl: '',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbxuXuMdell39Sdifg0O6TYJJYQZdquBy1HyOf73FOXuLDVS3gyJZKybAepdAaoYD_Aq/exec',
 
-  venmo:  'Your-Venmo-Username',      // venmo.com/u/<this>   (no @)
-  paypal: 'YourPayPalMeName',         // paypal.me/<this>
-  zelle:  'you@example.com',          // email or phone guests send Zelle to
+  venmo:  'Cheyanne-Helms',      // venmo.com/u/<this>   (no @)
+  paypal: 'paypal.me/bcaxel',         // paypal.me/<this>
+  zelle:  'bcaxel3@gmail.com',          // email or phone guests send Zelle to
 
-  showFundTotals: false,              // true = show "$320 of $500" under fund bars
+  showFundTotals: true,              // true = show "$320 of $500" under fund bars
   quickAmounts: [25, 50, 100],        // suggestion buttons for funds
 };
 
