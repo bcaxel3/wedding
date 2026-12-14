@@ -6,18 +6,70 @@
   <title>Registry · Cheyanne &amp; Axel</title>
   <meta name="description" content="Cheyanne &amp; Axel are getting married — May 22nd 2027">
   <link rel="stylesheet" href="style.css">
+  <script src="registry.js" defer></script>
 </head>
 <body>
   <header class="banner">
     <a class="names" href="index.html">Cheyanne &nbsp;&amp;&nbsp; Axel</a>
-    <nav><a href="rsvp.html">RSVP</a><span class="sep">-</span><a href="registry.html" aria-current="page">Honeymoon Fund</a><span class="sep">-</span><a href="faq.html">FAQ</a></nav>
+    <nav><a href="rsvp.html">RSVP</a><span class="sep">-</span><a href="registry.html" aria-current="page">Registry</a><span class="sep">-</span><a href="faq.html">FAQ</a></nav>
   </header>
 
-  <main class="page">
-    <section class="card">
-      <h2>Registry</h2>
-      <p>Coming soon.</p>
+  <main class="page page-wide">
+    <section class="card intro">
+      <h2>Honeymoon Registry</h2>
+      <p>Your presence is the best gift. If you'd like to give something more, help us
+         collect a few memories on our honeymoon. Pick an experience, or put
+         whatever you like toward one of our bigger goals.</p>
+      <p class="small" id="preview-note" hidden>Preview mode: showing sample items until the Google Sheet is connected.</p>
+    </section>
+
+    <section id="gifts" class="grid" aria-live="polite">
+      <p class="status">Loading…</p>
     </section>
   </main>
+
+  <dialog id="gift-dialog" aria-labelledby="dlg-title">
+    <button type="button" class="dlg-close" id="close-btn" aria-label="Close">&times;</button>
+    <h3 id="dlg-title"></h3>
+
+    <!-- Step 1: details -->
+    <form id="gift-form" class="step" novalidate>
+      <div id="step-form">
+        <p id="fixed-amount" class="dlg-amount"></p>
+
+        <div id="fund-amount" hidden>
+          <label for="amount">Amount</label>
+          <div class="money-input"><span>$</span><input id="amount" name="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="Any amount"></div>
+          <div id="chips" class="chips"></div>
+        </div>
+
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" required maxlength="100" autocomplete="name">
+
+        <label for="message">A message for us <span class="optional">(optional)</span></label>
+        <textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
+
+        <fieldset>
+          <legend>How will you send it?</legend>
+          <label class="radio"><input type="radio" name="method" value="Venmo" checked> Venmo</label>
+          <label class="radio"><input type="radio" name="method" value="PayPal"> PayPal</label>
+          <label class="radio"><input type="radio" name="method" value="Zelle"> Zelle</label>
+        </fieldset>
+
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <p id="form-error" class="error" role="alert"></p>
+        <button id="submit-btn" class="btn" type="submit">Continue to payment</button>
+      </div>
+    </form>
+
+    <!-- Step 2: pay -->
+    <div id="step-pay" class="step" hidden>
+      <p>Thank you so much! The last step is sending <strong id="pay-amount"></strong>:</p>
+      <div id="pay-action"></div>
+      <button id="done-btn" type="button" class="btn btn-quiet">Done</button>
+    </div>
+  </dialog>
 </body>
 </html>
